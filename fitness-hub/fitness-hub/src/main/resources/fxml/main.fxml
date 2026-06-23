@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gym.ui.MainController">
+
+    <!-- 左侧侧边导航 -->
+    <BorderPane.left>
+        <VBox spacing="8" class="sidebar">
+            <Text text="健身管理系统" class="sidebar-title"/>
+
+            <Button text="会员管理" class="nav-btn nav-active" fx:id="btnMember"/>
+            <Button text="教练管理" class="nav-btn" fx:id="btnCoach"/>
+            <Button text="课程管理" class="nav-btn" fx:id="btnCourse"/>
+            <Button text="训练计划" class="nav-btn" fx:id="btnPlan"/>
+            <Button text="训练记录" class="nav-btn" fx:id="btnLog"/>
+            <Button text="体测数据" class="nav-btn" fx:id="btnPhysical"/>
+            <Button text="体能测试" class="nav-btn" fx:id="btnFitnessTest"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="退出系统" class="nav-btn"/>
+        </VBox>
+    </BorderPane.left>
+
+    <!-- 右侧主体区域 -->
+    <BorderPane.center>
+        <BorderPane>
+            <!-- 顶部标题栏 -->
+            <BorderPane.top>
+                <HBox class="top-bar">
+                    <Text text="会员总览" class="page-title" fx:id="pageTitle"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="新增会员" class="primary-btn"/>
+                </HBox>
+            </BorderPane.top>
+
+            <!-- 内容卡片区域 -->
+            <BorderPane.center>
+                <VBox spacing="25" class="content-area" fx:id="contentArea">
+                    <!-- 统计卡片行 -->
+                    <HBox spacing="20">
+                        <VBox spacing="8" class="stat-card">
+                            <Text text="总会员数" class="card-label"/>
+                            <Text text="0" class="card-num" fx:id="labMemberCount"/>
+                        </VBox>
+                        <VBox spacing="8" class="stat-card">
+                            <Text text="在职教练" class="card-label"/>
+                            <Text text="0" class="card-num" fx:id="labCoachCount"/>
+                        </VBox>
+                        <VBox spacing="8" class="stat-card">
+                            <Text text="开设课程" class="card-label"/>
+                            <Text text="0" class="card-num" fx:id="labCourseCount"/>
+                        </VBox>
+                        <VBox spacing="8" class="stat-card">
+                            <Text text="训练记录" class="card-label"/>
+                            <Text text="0" class="card-num" fx:id="labLogCount"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- 数据表格 -->
+                    <TableView VBox.vgrow="ALWAYS" fx:id="mainTable">
+                        <columns>
+                            <TableColumn text="ID"/>
+                            <TableColumn text="姓名"/>
+                            <TableColumn text="手机号"/>
+                            <TableColumn text="健身目标"/>
+                            <TableColumn text="操作"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </BorderPane.center>
+        </BorderPane>
+    </BorderPane.center>
+</BorderPane>
